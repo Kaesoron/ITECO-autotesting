@@ -4,14 +4,21 @@ package org.kaesoron;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        // Создаём объекты Student и Aspirant
+        Student student1 = new Student("Иван", "Иванов", "Группа 1", 4.5);
+        Student student2 = new Student("Пётр", "Петров", "Группа 2", 5.0);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        // Переменная типа Student, ссылающаяся на объект типа Aspirant
+        Student aspirant1 = new Aspirant("Сергей", "Сергеев", "Группа А", 5.0, "Научная работа по ИИ");
+        Student aspirant2 = new Aspirant("Анна", "Ананьева", "Группа Б", 4.7, "Научная работа по биологии");
+
+        // Массив типа Student
+        Student[] students = {student1, student2, aspirant1, aspirant2};
+
+        // Вызов метода getScholarship() для каждого элемента массива
+        for (Student s : students) {
+            System.out.println(s);
+            System.out.println("Стипендия: " + s.getScholarship() + " рублей\n");
         }
     }
 }
