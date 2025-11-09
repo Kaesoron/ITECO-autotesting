@@ -1,17 +1,23 @@
 package org.kaesoron;
 
+import org.kaesoron.enums.Size;
+import org.kaesoron.model.*;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Clothing[] clothes = new Clothing[] {
+                new TShirt(Size.M, 20.5, "Синий"),
+                new Pants(Size.L, 35.0, "Черный"),
+                new Skirt(Size.S, 25.0, "Красный"),
+                new Tie(Size.XS, 15.0, "Зеленый")
+        };
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        Atelier atelier = new Atelier();
+
+        atelier.dressWomen(clothes);
+        System.out.println();
+        atelier.dressMen(clothes);
     }
 }
